@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { StoreShell } from "@/components/StoreShell";
+import { Navbar } from "@/components/Navbar";
+import { CartDrawer } from "@/components/CartDrawer";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -10,9 +13,12 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Jacket Masters — Puffer Jacket",
+  title: {
+    default: "Jacket Masters — Puffer Jacket",
+    template: "%s — Jacket Masters",
+  },
   description:
-    "Stand out without trying. Discover the Jacket Masters puffer jacket in orange, black and cream.",
+    "Stand out without trying. Insulated puffer jackets, vests and parkas by Jacket Masters.",
 };
 
 export const viewport: Viewport = {
@@ -22,7 +28,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <StoreShell>
+          <Navbar />
+          {children}
+          <CartDrawer />
+        </StoreShell>
+      </body>
     </html>
   );
 }

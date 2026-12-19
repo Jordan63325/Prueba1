@@ -101,10 +101,12 @@ export function CartDrawer() {
 
             <SheetFooter className="border-t border-white/10">
               <dl className="space-y-2 text-sm">
-                <div className="flex justify-between text-white/70">
-                  <dt>You save</dt>
-                  <dd className="text-emerald-300">-{formatPrice(savings)}</dd>
-                </div>
+                {savings > 0 && (
+                  <div className="flex justify-between text-white/70">
+                    <dt>You save</dt>
+                    <dd className="text-emerald-300">-{formatPrice(savings)}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between text-white/70">
                   <dt>Shipping</dt>
                   <dd>Free</dd>

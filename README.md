@@ -8,6 +8,16 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
+## Páginas
+
+- `/` — showcase de los 3 puffers destacados (la prenda crece o se reduce al cambiar de talla).
+- `/products` — catálogo ficticio de 10 productos con filtros (categoría y guardados), orden por precio, selector de talla y añadir al carrito.
+- `/about` — historia, cifras, valores y proceso de la marca.
+- `/contact` — formulario validado (demo, no envía nada), datos de contacto y preguntas frecuentes.
+
+Para una vista previa estática de una sola página se puede compilar con
+`NEXT_PUBLIC_HASH_ROUTING=1`, que cambia las rutas por anclas (`#products`, `#about`, `#contact`).
+
 ## Estructura
 
 ```

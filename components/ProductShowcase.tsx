@@ -7,7 +7,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SizeSelector } from "@/components/SizeSelector";
 import { SocialLinks } from "@/components/SocialLinks";
-import { products, radialBackground } from "@/data/products";
+import {
+  discountPercent,
+  featuredProducts,
+  radialBackground,
+  SIZE_GUIDE,
+  SIZE_SCALE,
+} from "@/data/products";
 import { formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
 import { nextIndexOf, useShowcaseStore, type Direction } from "@/store/showcase-store";
@@ -49,8 +55,8 @@ export function ProductShowcase() {
   const setCartOpen = useCartStore((s) => s.setOpen);
   const cartOpen = useCartStore((s) => s.isOpen);
 
-  const product = products[activeIndex];
-  const nextProduct = products[nextIndexOf(activeIndex)];
+  const product = featuredProducts[activeIndex];
+  const nextProduct = featuredProducts[nextIndexOf(activeIndex)];
 
   // Navegación con teclado (desactivada con el carrito abierto o al escribir)
   useEffect(() => {
@@ -75,7 +81,7 @@ export function ProductShowcase() {
     setCartOpen(true);
   };
 
-  const discount = Math.round((1 - product.price / product.compareAtPrice) * 100);
+  const discount = discountPercent(product);
 
   const navButtons = (
     <>
@@ -143,6 +149,13 @@ export function ProductShowcase() {
                 exit="exit"
                 className="absolute inset-0"
               >
+                {/* La prenda crece o se reduce según la talla elegida */}
+                <motion.div
+                  className="relative h-full w-full"
+                  initial={false}
+                  animate={{ scale: SIZE_SCALE[selectedSize] }}
+                  transition={{ type: "spring", stiffness: 220, damping: 20 }}
+                >
                 <motion.div
                   className="relative h-full w-full"
                   animate={{ y: [0, -14, 0] }}
@@ -156,6 +169,7 @@ export function ProductShowcase() {
                     sizes="(min-width: 1024px) 40vw, 90vw"
                     className="object-contain drop-shadow-2xl"
                   />
+                </motion.div>
                 </motion.div>
               </motion.div>
             </AnimatePresence>
@@ -188,12 +202,16 @@ export function ProductShowcase() {
                 </span>
                 <span className="text-4xl font-semibold">{formatPrice(product.price)}</span>
                 <span className="flex items-center gap-2">
-                  <span className="text-xl text-white/60 line-through">
-                    {formatPrice(product.compareAtPrice)}
-                  </span>
-                  <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold">
-                    -{discount}%
-                  </span>
+                  {product.compareAtPrice && (
+                    <span className="text-xl text-white/60 line-through">
+                      {formatPrice(product.compareAtPrice)}
+                    </span>
+                  )}
+                  {discount && (
+                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold">
+                      -{discount}%
+                    </span>
+                  )}
                 </span>
               </motion.div>
             </AnimatePresence>
@@ -204,6 +222,18 @@ export function ProductShowcase() {
               Choose your size:
             </span>
             <SizeSelector sizes={product.sizes} value={selectedSize} onChange={selectSize} />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={selectedSize}
+                variants={fadeSwap}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="text-xs text-white/60"
+              >
+                Size {selectedSize} · {SIZE_GUIDE[selectedSize]}
+              </motion.span>
+            </AnimatePresence>
           </div>
         </div>
       </div>

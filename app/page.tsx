@@ -1,14 +1,7 @@
-import { StoreShell } from "@/components/StoreShell";
-import { Navbar } from "@/components/Navbar";
 import { ProductShowcase } from "@/components/ProductShowcase";
-import { CartDrawer } from "@/components/CartDrawer";
+import { HashRoutes } from "@/components/views/HashRoutes";
+import { isHashRouting } from "@/lib/routes";
 
 export default function Home() {
-  return (
-    <StoreShell>
-      <Navbar />
-      <ProductShowcase />
-      <CartDrawer />
-    </StoreShell>
-  );
+  return isHashRouting ? <HashRoutes /> : <ProductShowcase />;
 }

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { products, SIZES, type Size } from "@/data/products";
+import { featuredProducts, SIZES, type Size } from "@/data/products";
 
 /** 1 = avanzar (entra desde la derecha), -1 = retroceder (entra desde la izquierda) */
 export type Direction = 1 | -1;
@@ -11,10 +11,11 @@ interface ShowcaseState {
   next: () => void;
   prev: () => void;
   goTo: (index: number) => void;
+  showProduct: (productId: string) => void;
   selectSize: (size: Size) => void;
 }
 
-const total = products.length;
+const total = featuredProducts.length;
 const wrap = (index: number) => ((index % total) + total) % total;
 
 export const useShowcaseStore = create<ShowcaseState>()((set) => ({
@@ -28,10 +29,16 @@ export const useShowcaseStore = create<ShowcaseState>()((set) => ({
       activeIndex: wrap(index),
       direction: wrap(index) >= s.activeIndex ? 1 : -1,
     })),
+  showProduct: (productId) =>
+    set((s) => {
+      const index = featuredProducts.findIndex((p) => p.id === productId);
+      if (index < 0) return s;
+      return { activeIndex: index, direction: index >= s.activeIndex ? 1 : -1 };
+    }),
   selectSize: (size) => set({ selectedSize: size }),
 }));
 
 export const useActiveProduct = () =>
-  useShowcaseStore((s) => products[s.activeIndex]);
+  useShowcaseStore((s) => featuredProducts[s.activeIndex]);
 
 export const nextIndexOf = (index: number) => wrap(index + 1);

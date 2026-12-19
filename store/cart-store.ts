@@ -55,7 +55,7 @@ export const useCartStore = create<CartState>()(
             colorName: product.colorName,
             image: product.image,
             price: product.price,
-            compareAtPrice: product.compareAtPrice,
+            compareAtPrice: product.compareAtPrice ?? product.price,
             size,
             quantity: 1,
           };
